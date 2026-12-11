@@ -1909,14 +1909,17 @@ function addSelectedQvToCart({ allowIfAlreadyInCart = false } = {}) {
     return true;
 }
 
-document.getElementById("qv-add-to-cart-btn").addEventListener("click", () => {
-    if (!addSelectedQvToCart()) return;
-    document.getElementById("product-quickview-modal").classList.remove("active");
-    showToast(currentLanguage === "ar" ? `تمت إضافة ${selectedQvProduct.title} للسلة` : `${selectedQvProduct.title} added to cart`);
-    updateCustomerCartUI();
-    cartDrawer.classList.add("active");
-    cartOverlay.classList.add("active");
-});
+const qvAddBtn = document.getElementById("qv-add-to-cart-btn");
+if (qvAddBtn) {
+    qvAddBtn.addEventListener("click", () => {
+        if (!addSelectedQvToCart()) return;
+        document.getElementById("product-quickview-modal").classList.remove("active");
+        showToast(currentLanguage === "ar" ? `تمت إضافة ${selectedQvProduct.title} للسلة` : `${selectedQvProduct.title} added to cart`);
+        updateCustomerCartUI();
+        if (cartDrawer) cartDrawer.classList.add("active");
+        if (cartOverlay) cartOverlay.classList.add("active");
+    });
+}
 
 const qvBuyNowBtn = document.getElementById("qv-buy-now-btn");
 if (qvBuyNowBtn) {
@@ -1932,26 +1935,36 @@ if (qvBuyNowBtn) {
 const cartDrawer = document.getElementById("cart-drawer");
 const cartOverlay = document.getElementById("cart-drawer-overlay");
 
-document.getElementById("cart-toggle-btn").addEventListener("click", () => {
-    cartDrawer.classList.add("active");
-    cartOverlay.classList.add("active");
-});
+const cartToggleEl = document.getElementById("cart-toggle-btn");
+if (cartToggleEl && cartDrawer && cartOverlay) {
+    cartToggleEl.addEventListener("click", () => {
+        cartDrawer.classList.add("active");
+        cartOverlay.classList.add("active");
+    });
+}
 
-document.getElementById("cart-close-btn").addEventListener("click", () => {
-    cartDrawer.classList.remove("active");
-    cartOverlay.classList.remove("active");
-});
-cartOverlay.addEventListener("click", () => {
-    cartDrawer.classList.remove("active");
-    cartOverlay.classList.remove("active");
-});
+const cartCloseEl = document.getElementById("cart-close-btn");
+if (cartCloseEl && cartDrawer && cartOverlay) {
+    cartCloseEl.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        cartOverlay.classList.remove("active");
+    });
+}
+if (cartOverlay && cartDrawer) {
+    cartOverlay.addEventListener("click", () => {
+        cartDrawer.classList.remove("active");
+        cartOverlay.classList.remove("active");
+    });
+}
 
 function updateCustomerCartUI() {
     saveCustomerCart();
     const totalQty = customerCart.reduce((sum, item) => sum + item.qty, 0);
-    document.getElementById("cart-badge-count").textContent = totalQty;
+    const cartBadgeEl = document.getElementById("cart-badge-count");
+    if (cartBadgeEl) cartBadgeEl.textContent = totalQty;
 
     const wrapper = document.getElementById("cart-drawer-items-list");
+    if (!wrapper) return;
     wrapper.innerHTML = customerCart.map((item, idx) => {
         const prod = db.products.find(p => p.id === item.id);
         const realImg = prod ? (getColorImgs(prod, item.color)[0] || prod.imageUrl || "") : "";
@@ -2364,9 +2377,11 @@ function openCustomerCheckoutModal() {
     document.getElementById("customer-checkout-modal").classList.add("active");
 }
 
-document.getElementById("cart-checkout-btn").addEventListener("click", openCustomerCheckoutModal);
+const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
+if (cartCheckoutBtn) cartCheckoutBtn.addEventListener("click", openCustomerCheckoutModal);
 
-document.getElementById("checkout-delivery-type").addEventListener("change", updateCheckoutModalTotals);
+const checkoutDeliveryTypeEl = document.getElementById("checkout-delivery-type");
+if (checkoutDeliveryTypeEl) checkoutDeliveryTypeEl.addEventListener("change", updateCheckoutModalTotals);
 const checkoutGovEl = document.getElementById("checkout-governorate");
 if (checkoutGovEl) checkoutGovEl.addEventListener("change", updateCheckoutModalTotals);
 
@@ -2429,7 +2444,8 @@ function buildCustomerWhatsAppUrl(order) {
     return `https://api.whatsapp.com/send?phone=${custWa}&text=${encodeURIComponent(msg)}`;
 }
 
-document.getElementById("checkout-shipping-form").addEventListener("submit", (e) => {
+const checkoutShippingForm = document.getElementById("checkout-shipping-form");
+if (checkoutShippingForm) checkoutShippingForm.addEventListener("submit", (e) => {
     e.preventDefault();
     if (customerCart.length === 0) return;
 
