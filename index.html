@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -598,14 +598,7 @@
                             <div class="form-row" style="flex-wrap:wrap;">
                                 <div class="form-group col" style="min-width:160px;">
                                     <label for="std-product-category" data-i18n="form_product_category">Category</label>
-                                    <select id="std-product-category">
-                                        <option value="Tops" data-i18n="cat_tops">Tops</option>
-                                        <option value="Bottoms" data-i18n="cat_bottoms">Bottoms</option>
-                                        <option value="Outerwear" data-i18n="cat_outerwear">Outerwear</option>
-                                        <option value="Dresses" data-i18n="cat_dresses">Dresses</option>
-                                        <option value="Shoes" data-i18n="cat_shoes">Shoes</option>
-                                        <option value="Accessories" data-i18n="cat_accessories">Accessories</option>
-                                    </select>
+                                    <input type="text" id="std-product-category" list="category-suggestions" placeholder="e.g. Tops, Hoodies..." data-i18n-placeholder="placeholder_prod_category">
                                 </div>
                                 <div class="form-group col" style="min-width:130px;">
                                     <label for="std-product-cost" data-i18n="form_product_cost">Cost Price</label>
@@ -1320,14 +1313,8 @@ alter table store_state disable row level security;</pre>
                     </div>
                     <div class="form-group col" style="min-width:160px;">
                         <label for="form-product-category" data-i18n="form_product_category">Category</label>
-                        <select id="form-product-category" required>
-                            <option value="Tops" data-i18n="cat_tops">Tops</option>
-                            <option value="Bottoms" data-i18n="cat_bottoms">Bottoms</option>
-                            <option value="Outerwear" data-i18n="cat_outerwear">Outerwear</option>
-                            <option value="Dresses" data-i18n="cat_dresses">Dresses</option>
-                            <option value="Shoes" data-i18n="cat_shoes">Shoes</option>
-                            <option value="Accessories" data-i18n="cat_accessories">Accessories</option>
-                        </select>
+                        <input type="text" id="form-product-category" list="category-suggestions" required placeholder="e.g. Tops, Hoodies..." data-i18n-placeholder="placeholder_prod_category">
+                        <datalist id="category-suggestions"></datalist>
                     </div>
                 </div>
 
