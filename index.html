@@ -68,9 +68,6 @@
             <button type="button" id="admin-login-trigger" class="btn btn-primary btn-block" data-i18n="staff_portal">Staff Portal</button>
         </div>
     </main>
-            </div>
-        </footer>
-    </main>
 
     <!-- ADMIN PANEL PORTAL VIEW -->
     <main id="admin-view" class="hidden">
@@ -1578,11 +1575,15 @@ alter table store_state disable row level security;</pre>
             <button class="modal-close" data-close-target="admin-login-modal">&times;</button>
             <h2 data-i18n="staff_portal_access">Staff Portal Access</h2>
             <form id="admin-login-form">
+                <div class="form-group" id="admin-email-group">
+                    <label for="admin-email" data-i18n="admin_email_label">Admin Email</label>
+                    <input type="email" id="admin-email" required autocomplete="username" placeholder="admin@hesnstore.com">
+                </div>
                 <div class="form-group">
-                    <label for="admin-password" data-i18n="enter_passcode">Enter Store Passcode</label>
+                    <label for="admin-password" data-i18n="enter_passcode">Password</label>
                     <input type="password" id="admin-password" required autocomplete="current-password" placeholder="••••••" style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
                 </div>
-                <button type="submit" class="btn btn-primary btn-block" data-i18n="confirm_passcode">Confirm passcode</button>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="confirm_passcode">Sign In</button>
             </form>
         </div>
     </div>
